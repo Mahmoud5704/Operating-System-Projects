@@ -1,0 +1,39 @@
+services:
+  db:
+    build: ./db
+    image: mahmoudcce28/lab-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - oslab-net
+
+  backend:
+    build: ./backend
+    image: mahmoudcce28/lab-backend
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: user_db
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./downloads:/app/data
+    networks:
+      - oslab-net
+
+  frontend:
+    build: ./frontend
+    image: mahmoudcce28/lab-frontend
+    ports:
+      - "5173:5173"
+    networks:
+      - oslab-net
+
+networks:
+  oslab-net:
+
+volumes:
+  db_data:
